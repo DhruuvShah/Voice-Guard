@@ -1,0 +1,183 @@
+.lens,
+.refracted,
+.rim,
+.blue-fill,
+.highlight,
+.active-nav {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: block;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rim {
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    inset 0 -1px 1px #6284ef33,
+    inset 1px 1px 1px #ffffff85;
+  background: linear-gradient(165deg, #fff3, transparent 30%, transparent 70%, #fffdff18);
+}
+.blue-fill {
+  background:
+    radial-gradient(ellipse at 15% 0, #639cff70, transparent 58%),
+    linear-gradient(110deg, #1560f6, #333ede 80%, #394ae8);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+@media (hover: hover) {
+  .btn.primary:not(:disabled):hover,
+  .play:not(:disabled):hover {
+    filter: brightness(1.055);
+  }
+}
+.segments {
+  display: flex;
+  position: relative;
+  border-radius: 50px;
+  padding: 4px;
+  background: #dce5f69e;
+  box-shadow: inset 0 1px 2px #25467e10;
+  margin: 24px 0;
+}
+.segments button {
+  position: relative;
+  flex: 1;
+  font-weight: 550;
+  min-height: 40px;
+  color: #455676;
+  font-size: 14px;
+  border-radius: 48px;
+}
+.segments [aria-pressed='true'] {
+  color: #2043cb;
+}
+.selection {
+  position: absolute;
+  height: calc(100% - 8px);
+  top: 4px;
+  left: 4px;
+  border-radius: 48px;
+  max-width: calc(50% - 4px);
+  box-shadow:
+    0 2px 6px #34479f21,
+    0 1px 2px #2141750c;
+}
+.highlight {
+  background:
+    radial-gradient(ellipse 35% 130% at 8% 10%, #fff, #ffffff30 72%, transparent),
+    linear-gradient(140deg, #fff, #f5f9ff 63%, #d8e7ff);
+  border: 1px solid white;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 560;
+}
+.track {
+  display: block;
+  background: #cad6ec;
+  width: 54px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 30px;
+  transition: background 0.25s;
+  flex: none;
+}
+.knob {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 2px 4px #14305e30;
+  transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.32, 1.2);
+}
+.toggle input:checked + .track {
+  background: #2162fc;
+}
+.toggle input:checked + .track .knob {
+  transform: translateX(22px);
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  height: clamp(265px, 36vh, 380px);
+  isolation: isolate;
+}
+.art canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.field {
+  position: absolute;
+  width: 190%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 23%, #000 74%, transparent);
+}
+.orb {
+  position: relative;
+  aspect-ratio: 1;
+  height: 85%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 69% 85%, #90bfff8c, transparent 47%),
+    linear-gradient(155deg, #ffffffad, #90d9ff6b 32%, #798cff69 67%, #e4d4ffbf);
+  box-shadow:
+    0 35px 54px -21px #4748ef57,
+    6px 13px 40px #6076fd22,
+    inset 0 -5px 10px #7673f899,
+    inset -14px -20px 40px #ffffff80;
+}
+.orb .rim {
+  box-shadow:
+    inset 1px 2px 2px white,
+    inset 0 -2px 2px #ffffffee,
+    inset -8px -9px 11px #dcedffbd,
+    inset 8px 3px 14px #fffd,
+    inset 1px -16px 19px #5676ed88,
+    0 0 0 1px #fff7;
+  background:
+    radial-gradient(ellipse 45% 14% at 43% 6%, #fff9, transparent),
+    linear-gradient(144deg, #fffa 0%, transparent 28%, transparent 60%, #ffeaff57),
+    radial-gradient(ellipse at 50% 68%, #3428cb33 0, transparent 66%);
+}
+.orb:after {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: linear-gradient(158deg, #fffc, transparent 14%, transparent 80%, #ffffffa1);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 1px #fffb;
+}
+.orb .refracted {
+  background: radial-gradient(circle at 45% 60%, #067cff45, transparent 75%);
+  overflow: hidden;
+}
+.sound-bars {
+  position: absolute;
+  inset: 16% 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.8%;
+  filter: drop-shadow(0 5px 8px #2136bc55);
+}
+.sound-bars i {
+  display: block;
+  width: 7.7%;
+  background: linear-gradient(100deg, #eaf6ff, #fff 42%, #e4eaff 94%);
+  border-radius: 100px;
+  box-shadow:
+    inset 1px 1px 2px #fff,
+    0 0 0 1px #ffffff96,
+    0 3px 4px #3e49b833;
+}

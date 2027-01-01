@@ -1,0 +1,17 @@
+/.git
+/.vercel
+/Project*
+/UI*
+/VoiceGuard_Reporting*
+/VoiceGuard/docs
+/VoiceGuard/backend/models/*.onnx*
+/VoiceGuard/backend/tests
+/VoiceGuard/frontend/dist
+**/.env*
+**/node_modules
+**/.venv
+**/*.key
+**/*.db
+**/__pycache__
+/runtime
+/.vg-*

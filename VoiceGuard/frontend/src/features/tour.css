@@ -1,0 +1,167 @@
+.user-tools,
+.tour-head,
+.tour-option,
+.tour-buttons,
+.tour-progress {
+  display: flex;
+  align-items: center;
+}
+.user-tools {
+  gap: 10px;
+}
+.user-tools .icon-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  overflow: hidden;
+}
+.tour::backdrop {
+  background: transparent;
+}
+.tour-ring {
+  position: fixed;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px #f7fbff,
+    0 0 0 6px #74aaff80,
+    0 0 0 200vmax #07183791;
+  transition:
+    top 0.24s ease,
+    left 0.24s ease,
+    width 0.24s ease,
+    height 0.24s ease,
+    border-radius 0.24s;
+}
+.tour-pointer {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border-radius: 3px;
+  background: #f9fbff;
+}
+.tour-card {
+  position: fixed;
+  width: min(364px, calc(100vw - 28px));
+  padding: 18px 22px 21px;
+  border: 1px solid white;
+  background: linear-gradient(145deg, #fff, #f0f6ff);
+  border-radius: 25px;
+  box-shadow:
+    0 16px 60px #081b5145,
+    inset 0 1px white;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tour-head {
+  gap: 10px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 620;
+  margin-bottom: 14px;
+}
+.tour-symbol {
+  background: #e2edff;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+.tour-skip {
+  margin-left: auto;
+  font-weight: 520;
+  color: var(--sub);
+  padding: 9px 0;
+}
+.tour-skip:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+.tour-card p {
+  font-size: 14px;
+  min-height: 65px;
+}
+.tour-option {
+  color: var(--sub);
+  font-size: 13px;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+  margin: 3px 0 12px;
+}
+.tour-option input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+.tour-buttons {
+  gap: 8px;
+}
+.tour-buttons .btn {
+  font-size: 14px;
+  min-height: 42px;
+  padding: 0 16px;
+}
+.tour-progress {
+  gap: 5px;
+  margin-right: auto;
+}
+.tour-progress span {
+  width: 6px;
+  height: 6px;
+  border-radius: 8px;
+  background: #c5d3e9;
+}
+.tour-progress [data-current='true'] {
+  width: 17px;
+  background: var(--blue);
+}
+@media (max-width: 400px), (max-height: 600px) {
+  .user-tools {
+    gap: 2px;
+  }
+  .tour-card {
+    padding: 12px 16px 16px;
+  }
+  .tour-card p {
+    min-height: 0;
+  }
+  .tour-head {
+    margin-bottom: 8px;
+  }
+  .tour-buttons .btn {
+    padding: 0 13px;
+  }
+  .tour-option {
+    margin: 2px 0 5px;
+  }
+  .tour-progress {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .tour-progress {
+    display: none;
+  }
+  .tour-buttons {
+    justify-content: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring {
+    transition: none;
+  }
+}

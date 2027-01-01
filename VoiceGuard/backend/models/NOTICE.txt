@@ -1,0 +1,18 @@
+Dhwani · ayush2635 and the Dhwani authors · MIT
+https://huggingface.co/ayush2635/Dhwani-Multilingual-Deepfake-Audio-Detection-Model
+Revision ee0187142973e1f02050e47d2a31c55ee0263065
+best_model.onnx renamed dhwani.onnx. Weights unchanged.
+https://opensource.org/license/mit
+
+Tropa Voice Mini · WasItAIGenerated · ONNX conversion by ali-kuba · Apache 2.0
+https://huggingface.co/wasitaigeneratedcom/ai-voice-detector-small
+https://huggingface.co/ali-kuba/tropa-voice-mini-onnx
+Revision 25f5b204da15e552c35e4a35cbdc2667b3d7f8eb
+model_int8.onnx renamed tropa.onnx. Weights unchanged. See Apache-2.0.txt.
+
+Human.wav · 9-second excerpt, decoded to mono WAV from 1.flac
+https://huggingface.co/datasets/Narsil/asr_dummy/tree/main
+LibriSpeech ASR corpus, V. Panayotov, G. Chen, D. Povey and S. Khudanpur, CC BY 4.0.
+https://openslr.org/12/   https://creativecommons.org/licenses/by/4.0/
+
+Synthetic.wav · Original practice message rendered locally with Windows speech synthesis (Microsoft Zira). No real caller is represented.

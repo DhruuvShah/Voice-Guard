@@ -23,7 +23,9 @@ Set `MONGO_URI` in the new `backend/.env`. For local mode, install MongoDB Commu
 | Root | `npm test` | Jest and Vitest |
 | Root | `npm run build` then `npm start` | Serve the production UI from Express |
 
-The 64 Jest and 8 Vitest checks use temporary data. Backend tests need MongoDB Community and ignore your configured URI. TC69–77 cover Chrome workflows. TC73 was repeated with the new detector. TC78–81 cover the scoring update.
+Jest and Vitest use temporary data. Backend tests need MongoDB Community and ignore your configured URI. TC69–77 cover Chrome workflows. TC73 was repeated with the new detector. TC78–81 cover the scoring update.
+
+Vercel runs the API in Mumbai alongside the database. The browser shares list requests for 15 seconds, then shows the last snapshot for up to a minute while refreshing. Signing out clears the in-memory cache. Audio, safe words and invitation codes never enter that cache.
 
 ## Voice scoring
 

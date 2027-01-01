@@ -137,7 +137,11 @@ async function connect(folder, uri, key) {
   if (!uri?.trim()) return startMongo(folder);
   let client;
   try {
-    client = new MongoClient(uri.trim(), { serverSelectionTimeoutMS: 10000 });
+    client = new MongoClient(uri.trim(), {
+      serverSelectionTimeoutMS: 10000,
+      maxPoolSize: 16,
+      maxConnecting: 4,
+    });
     await client.connect();
     const db = client.db(client.options.dbName || "voiceguard");
     const secret = await prepare(db, folder, { external: true, key });

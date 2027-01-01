@@ -42,7 +42,8 @@ function accounts(api, db) {
   const sessions = db.collection("sessions");
   async function signIn(req, res, user) {
     const token = randomBytes(32).toString("base64url");
-    await sessions.deleteOne({ _id: sessionId(req) });
+    if (req.get("cookie")?.includes("vg_session="))
+      await sessions.deleteOne({ _id: sessionId(req) });
     await sessions.insertOne({
       _id: digest(token),
       user_id: user._id,
@@ -86,11 +87,13 @@ function accounts(api, db) {
 
   // The TTL index is asynchronous, so authorization always checks expiry directly.
   api.use(async (req, res, next) => {
-    const login = await sessions.findOne({
-      _id: sessionId(req),
-      expires: { $gt: new Date() },
-    });
-    req.user = login && (await users.findOne({ _id: login.user_id }));
+    // Resolve the session and its current account in one database round trip.
+    req.user = await sessions.aggregate([
+      { $match: { _id: sessionId(req), expires: { $gt: new Date() } } },
+      { $lookup: { from: "users", localField: "user_id", foreignField: "_id", as: "user" } },
+      { $unwind: "$user" },
+      { $replaceWith: "$user" },
+    ]).next();
     if (!req.user) throw failure(401, "Please sign in again.");
     next();
   });

@@ -1,6 +1,17 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { afterWrite, clearLists, readList, snapshot, type ListPath } from './lists'
 
 export const hosted = import.meta.env.VITE_HOSTED === '1'
+
+function expire() {
+  clearLists()
+  window.dispatchEvent(new Event('expired'))
+}
+
+const sessions = typeof window !== 'undefined' && 'BroadcastChannel' in window
+  ? new BroadcastChannel('voiceguard-session')
+  : undefined
+if (sessions) sessions.onmessage = expire
 
 export type User = { id: number; name: string; email: string; phone: string }
 export type Family = {
@@ -59,7 +70,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   const response = await fetch('/api' + path, {
     method,
     headers: {
-      'X-VoiceGuard': '1',
+      ...(method !== 'GET' ? { 'X-VoiceGuard': '1' } : {}),
       ...(!multipart && body ? { 'Content-Type': 'application/json' } : {}),
     },
     body: multipart ? body : JSON.stringify(body),
@@ -69,31 +80,45 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   })
   if (!response.ok) {
     if (response.status === 401 && path != '/login' && path != '/me/password')
-      window.dispatchEvent(new Event('expired'))
+      expire()
     const error = await response.json().catch(() => null)
     throw Error(error?.detail || 'Something went wrong. Please try again.')
   }
-  return response.json()
+  const value = await response.json()
+  if (method !== 'GET') {
+    afterWrite(path, method, value)
+    if (['/register', '/login', '/logout'].includes(path)) sessions?.postMessage('changed')
+  }
+  return value
 }
 
-export function useData<T>(path: string) {
-  const [data, set] = useState<T>()
+export function prefetchReports() {
+  void readList('/reports', () => api<Summary>('/reports')).catch(() => {})
+}
+
+export function useData<T>(path: ListPath) {
+  const [data, set] = useState<T | undefined>(() => snapshot<T>(path))
   const [error, fail] = useState('')
+  const version = useRef(0)
   const load = useCallback(() => {
-    let active = true
+    const current = ++version.current
     fail('')
-    api<T>(path)
+    readList(path, () => api<T>(path))
       .then((value) => {
-        if (active) set(value)
+        if (current === version.current) set(value)
       })
       .catch((e) => {
-        if (active) fail(message(e))
+        if (current === version.current) fail(message(e))
       })
-    return () => {
-      active = false
-    }
   }, [path])
-  useEffect(load, [load])
+  useEffect(() => {
+    load()
+    window.addEventListener('focus', load)
+    return () => {
+      version.current++
+      window.removeEventListener('focus', load)
+    }
+  }, [load])
   return { data, error, load }
 }
 

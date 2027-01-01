@@ -21,7 +21,7 @@ import {
   LockKeyhole,
   PhoneCall,
 } from 'lucide-react'
-import { api, type User } from './api'
+import { api, prefetchReports, type User } from './api'
 import { Access, Profile } from './features/Account'
 import { Tour, tourEnabled } from './features/Tour'
 import { Home } from './features/Home'
@@ -57,6 +57,8 @@ function Header({ user, replay }: { user: User | null; replay: () => void }) {
                 <Link
                   key={path}
                   to={path}
+                  onPointerEnter={path === '/reports' ? prefetchReports : undefined}
+                  onFocus={path === '/reports' ? prefetchReports : undefined}
                   data-tour={path === '/history' || path === '/reports' ? path.slice(1) : undefined}
                   aria-current={active ? 'page' : undefined}
                 >
@@ -142,9 +144,9 @@ function App() {
       <main tabIndex={-1}>
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: 5 }}
+          initial={{ opacity: 0.82, y: 2 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.24 }}
+          transition={{ duration: 0.12 }}
         >
           <Routes>
             <Route path="/guide" element={<Guide />} />

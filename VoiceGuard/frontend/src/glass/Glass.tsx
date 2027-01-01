@@ -2,6 +2,26 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { lensMap } from './optics'
 
+// Equal-sized lenses share the same displacement map across page changes.
+const textures = new Map<string, string>()
+function texture(w: number, h: number, round: boolean) {
+  const key = [w, h, round].join('-')
+  const saved = textures.get(key)
+  if (saved) return saved
+  const surface = document.createElement('canvas')
+  surface.width = w
+  surface.height = h
+  const ctx = surface.getContext('2d')
+  if (!ctx) return ''
+  const pixels = lensMap(w, h, h / 2, round ? h * 0.38 : h * 0.32)
+  ctx.putImageData(new ImageData(pixels, w, h), 0, 0)
+  const url = surface.toDataURL()
+  const oldest = textures.keys().next().value
+  if (textures.size >= 24 && oldest) textures.delete(oldest)
+  textures.set(key, url)
+  return url
+}
+
 // Filter the target itself. Labels are siblings so text and focus rings stay sharp.
 export function Lens({ children, round = false }: { children: ReactNode; round?: boolean }) {
   const box = useRef<HTMLSpanElement>(null)
@@ -12,14 +32,7 @@ export function Lens({ children, round = false }: { children: ReactNode; round?:
       const w = Math.round(entry.contentRect.width),
         h = Math.round(entry.contentRect.height)
       if (!w || !h) return
-      const surface = document.createElement('canvas')
-      surface.width = w
-      surface.height = h
-      const ctx = surface.getContext('2d')
-      if (!ctx) return
-      const pixels = lensMap(w, h, h / 2, round ? h * 0.38 : h * 0.32)
-      ctx.putImageData(new ImageData(pixels, w, h), 0, 0)
-      set({ w, h, url: surface.toDataURL() })
+      set({ w, h, url: texture(w, h, round) })
     })
     observer.observe(box.current!)
     return () => observer.disconnect()

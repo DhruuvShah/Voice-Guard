@@ -79,7 +79,9 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
       'Cannot reach VoiceGuard. Check that the local server is running.')
   })
   if (!response.ok) {
-    if (response.status === 401 && path != '/login' && path != '/me/password')
+    // A late guest check must never sign out someone who has just logged in.
+    if (response.status === 401 && path !== '/login' && path !== '/me/password' &&
+        !(path === '/me' && method === 'GET'))
       expire()
     const error = await response.json().catch(() => null)
     throw Error(error?.detail || 'Something went wrong. Please try again.')

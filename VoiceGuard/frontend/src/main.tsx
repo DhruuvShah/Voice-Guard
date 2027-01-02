@@ -31,6 +31,7 @@ import { Families } from './features/Family'
 import { Reports, ReportForm } from './features/Reports'
 import { Lens } from './glass/Glass'
 import { Loading } from './ui'
+import { rememberSession, sessionExpected } from './session'
 import mark from './mark.svg'
 import '@fontsource-variable/inter'
 import './styles.css'
@@ -110,29 +111,42 @@ function Header({ user, replay }: { user: User | null; replay: () => void }) {
 
 function App() {
   const [user, setUser] = useState<User | null>()
+  const [returning] = useState(sessionExpected)
   const [tour, setTour] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   useEffect(() => {
-    api<User>('/me')
-      .then((current) => {
-        setUser(current)
-        setTour(window.location.pathname === '/' && tourEnabled(current.id))
-      })
-      .catch(() => setUser(null))
     const expired = () => setUser(null)
     window.addEventListener('expired', expired)
     return () => window.removeEventListener('expired', expired)
   }, [])
   useEffect(() => {
+    if (user !== undefined) {
+      rememberSession(!!user)
+      return
+    }
+    let active = true
+    api<User>('/me')
+      .then((current) => {
+        if (!active) return
+        setUser(current)
+        setTour(window.location.pathname === '/' && tourEnabled(current.id))
+      })
+      .catch(() => {
+        if (active) setUser(null)
+      })
+    return () => {
+      active = false
+    }
+  }, [user])
+  useEffect(() => {
     window.scrollTo(0, 0)
     document.querySelector('main')?.focus({ preventScroll: true })
   }, [location.pathname])
-  if (user === undefined) return <Loading />
   return (
     <div className={'shell ' + (user ? 'signed' : 'guest')}>
       <Header
-        user={user}
+        user={user ?? null}
         replay={() => {
           navigate('/')
           setTour(true)
@@ -164,6 +178,8 @@ function App() {
                 <Route path="/reports" element={<Reports />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </>
+            ) : user === undefined && returning ? (
+              <Route path="*" element={<Loading />} />
             ) : (
               <Route
                 path="*"
